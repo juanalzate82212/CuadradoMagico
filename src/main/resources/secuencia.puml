@@ -1,0 +1,24 @@
+@startuml SecuenciaRMI
+
+actor Cliente
+
+participant "Stub\n(Proxy remoto)" as Stub
+participant "RMI Registry" as Registry
+participant "cmImplement\n(Objeto Remoto)" as Server
+
+Cliente -> Registry : lookup("CuadradoMagico")
+Registry --> Cliente : devuelve Stub
+
+Cliente -> Stub : esCuadradoMagico()
+activate Stub
+
+Stub -> Server : invocación remota\n(serialización)
+activate Server
+
+Server --> Stub : resultado (true/false)
+deactivate Server
+
+Stub --> Cliente : retorna resultado
+deactivate Stub
+
+@enduml

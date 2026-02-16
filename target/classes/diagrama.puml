@@ -1,0 +1,35 @@
+@startuml ClasesRMI
+
+interface cmInterface <<Remote>>{
+    + llenarCuadrado(n : int) : void
+    + mostrarCuadrado() : int[][]
+    + obtenerSumaFilas() : int[]
+    + obtenerSumaColumnas() : int[]
+    + obtenerSumaDiagonal() : int
+}
+
+class cmImplement <<Remote Object>> {
+    - matriz : int[][]
+    - n : int
+    --
+    + llenarCuadrado(n : int) : void
+    + mostrarCuadrado() : int[][]
+    + obtenerSumaFilas() : int[]
+    + obtenerSumaColumnas() : int[]
+    + obtenerSumaDiagonal() : int
+}
+
+class cmServer {
+    + main(args : String[]) : void
+}
+
+class cmClient {
+    + main(args : String[]) : void
+}
+
+' cmImplement --> java.rmi.server.UnicastRemoteObject
+cmImplement ..|> cmInterface
+cmServer --> cmImplement : registra
+cmClient --> cmInterface : invoca métodos
+
+@enduml
